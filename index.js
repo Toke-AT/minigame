@@ -71,6 +71,7 @@ function setup(){
     select("#midnightBtn").mousePressed(() => startGame('midnight game'))
     select("#settingsBtn").mousePressed(() => shiftPage('#page8'))
     select("#gamesBtn").mousePressed(() => shiftPage('#page2'))
+    select("#set-back").mousePressed(() => shiftPage('#page7'))
 
     select('#btn-save').mousePressed(() => {
         saveHighScore()
