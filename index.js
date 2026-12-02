@@ -18,8 +18,9 @@ var motorists = []
 var deer
 var car
 var moveSpeed = 0
-
-
+var fb
+var score
+var seconds
 var dinosaur
 var monster
 var t
@@ -30,7 +31,7 @@ var e
 
 // Firestore reference
 var scoresRef = db.collection('MiniScores')
-var seconds = 20
+//var seconds = 20
 //when death mecanics get made this must be changed so it is equal to the players time alive.
 
 var points = 0
@@ -59,6 +60,10 @@ function setup(){
      setTimeout(() => {
         shiftPage("#page7")
     }, 1000)
+   /* if(typeof db !== 'undefined'){
+        fb = new Firebase('MiniScores')
+        fb.listen( 50, 'points')
+    }*/
    
 
     select("#dinoBtn").mousePressed(() => startGame('dino'))
@@ -111,11 +116,12 @@ function startGame(kind) {
         player = new Dino(120, height - 90, 70, dinosaur, 21, '#535353')
         select("#page3").child(canvas)
         shiftPage("#page3")
-        var t = startTimer(20, 0, 'top-right', () => {
+        beginRound()
+        /*var t = startTimer(20, 0, 'top-right', () => {
             stopCountPoints()
             player = null
             shiftPage("#page6")
-        }, null)
+        }, null)*/
     }
 
     if (kind == 'deer game') {
@@ -124,10 +130,11 @@ function startGame(kind) {
         player = new Deer(width / 2, height - 40,70, deer,'#ff6347')
        
         startCountPoints()
-        var t = startTimer(20, 0, 'top-right', () => {
+        beginRound()
+        /*var t = startTimer(20, 0, 'top-right', () => {
             stopCountPoints()
             shiftPage("#page6")
-        }, null)
+        }, null)*/
     
          
         
@@ -269,6 +276,21 @@ function paintLook() {
     select('#swatch').style('background', settings.color)
 }
 
+function beginRound() {
+    //token++
+    //var mine = token
+    startTimer(20, 0, 'top-right', function(now) {
+        //if (mine != token) return
+        console.log(now, " time")
+        finish(now)
+    })
+}
+
+function finish(t) {
+    console.log("finsish", map(t, 20, 0, 0, 30000))
+     shiftPage("#page6")
+}
+
 
 // ============================================
 // HIGH SCORE (Firestore)
@@ -344,6 +366,7 @@ function runMidnight(){
 
 var spawnRate = 90
 function runDeer(){
+    if(player.hitOnce)return;
     //  console.log("runDeer kører");
     baneY = random(0,windowHeight);
    
@@ -358,12 +381,10 @@ function runDeer(){
     
     
         if(player.hit(bil)){
-        console.log("player was hit")
-        stopTimer()
-        stopCountPoints()
-        
-        
-        shiftPage("#page6")
+            console.log("player was hit")
+            stopTimer()
+            stopCountPoints()
+            finish(select(".timer").html())
         }
     })
 
