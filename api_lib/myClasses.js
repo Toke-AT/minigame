@@ -18,6 +18,7 @@ class Ball {
     this.bounds = bounds || [false, false, false, false]
     this.mass = this.diam
     this.fixed = false
+    this.hitOnce = false
   }
 
   
@@ -64,6 +65,9 @@ class Ball {
     var b = anotherBall
     var totalR = (this.diam + b.diam) / 2
     var d = dist(this.position.x, this.position.y, b.position.x, b.position.y)
+    if(d <= totalR) {
+      this.hitOnce = true
+    }
     return d <= totalR
   }
 
@@ -346,12 +350,12 @@ class Firebase {
   }
 }
 
-/*Firebase.prototype.save = function(name, points) {
+Firebase.prototype.save = function(name, points) {
   var data
   if (typeof name === 'object') data = Object.assign({}, name)
   else data = { name: name, points: points }
   data.timestamp = firebase.firestore.FieldValue.serverTimestamp()
   this.ref.add(data)
-}*/
+}
 
 
