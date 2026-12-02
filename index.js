@@ -26,6 +26,7 @@ var monster
 var t
 var s
 var e
+var o = 30000
 
 
 
@@ -288,7 +289,7 @@ function beginRound() {
 }
 
 function finish(t) {
-    console.log("finsish", map(t, 20, 0, 0, 30000))
+    console.log("finsish", map(t, 20, 0, 0, o))
      shiftPage("#page6")
 }
 
