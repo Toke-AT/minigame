@@ -396,6 +396,7 @@ function runDeer(){
 
 var dinoSpawnRate = 50
 function runDino(){
+    if(player.hitOnce)return;
     //console.log("runDino kører");
    
    if (frameCount % dinoSpawnRate == 0) {
@@ -409,10 +410,10 @@ function runDino(){
     
     
         if(player.hit(kaktus)){
-        console.log("player was hit")
-        stopCountPoints
-        
-        shiftPage("#page6")
+            console.log("player was hit")
+            stopTimer()
+            stopCountPoints()
+            finish(select(".timer").html())
         }
     })
 }
