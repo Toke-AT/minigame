@@ -86,6 +86,7 @@ function preload(){
     dinosaur = loadImage("./asset/dino.png",)
     monster = loadImage("./asset/Monster_Ultra_Zero_1.png",)
     motorist = loadImage("./asset/CarLeft.png")
+    motoristT = loadImage("./asset/CarRight.png")
     MainCar = loadImage("./asset/MainCar.png")
 
 }
@@ -314,17 +315,23 @@ function runMidnight(){
     //moveSpeed 
     if (currentPage == '#page5' && game == 'midnight game'){
 
-        moveSpeed = Math.log10(frameCount) * 12
+        moveSpeed = Math.log10(frameCount) * 14
         console.log('moveSpeed increased', round(moveSpeed))
         frameRate(round(moveSpeed))
     }
     //generate motorists
     //map motorists and define what happens on hit
-    laneY = random(0,windowHeight);
+   // Top half: picks a random number from 0 to the middle of the screen
+   laneYTop = random(0, windowHeight / 2);
+
+   // Bottom half: picks a random number from the middle to the bottom of the screen
+   laneYBottom = random(windowHeight / 2, windowHeight);
    
    if (frameCount % spawnRate == 0) {
-    spawnRate = round(random(80,150))
-  motorists.push(new Ball(1500, laneY, 80, motorist, '#8b5e3c', -moveSpeed, 0))
+    spawnRate = round(random(80,180))
+  motorists.push(new Ball(1500, laneYBottom, 80, motorist, '#8b5e3c', -moveSpeed, 0))
+
+  motorists.push(new Ball(0, laneYTop, 80, motoristT, '#8b5e3c', moveSpeed, 0))
  
  }
     motorists.map(motorist =>{
