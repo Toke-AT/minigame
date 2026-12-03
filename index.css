@@ -119,3 +119,48 @@ body,
     border-bottom: 1px solid rgba(255,255,255,0.15);
 }
 
+
+
+
+
+.panel {
+    width: min(36rem, 92vw);
+    text-align: center;
+    padding: 2rem 0 3rem;
+}
+
+.panel.wide {
+    width: min(64rem, 94vw);
+}
+
+
+.boards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+    text-align: left;
+    margin-bottom: 1.4rem;
+}
+
+.boards h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+}
+
+.boards div div {
+    padding: 0.28rem 0;
+    border-bottom: 1px solid #ddd;
+}
+.hud {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    color: #fff;
+    pointer-events: none;
+}

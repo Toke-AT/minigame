@@ -28,7 +28,11 @@ var s
 var e
 var o = 30000
 
-
+var games = [
+    { id: 'deer game', title: 'deer game', help: 'Pile flytter · mellemrum eller klik hopper' },
+    { id: 'midnight game', title: 'midnight game', help: 'Klik skyder mod musen' },
+    { id: 'dino', title: 'dino', help: 'Træk i bolden og slip' }
+]
 
 // Firestore reference
 var scoresRef = db.collection('MiniScores')
@@ -74,9 +78,9 @@ function setup(){
     select("#gamesBtn").mousePressed(() => shiftPage('#page2'))
     select("#set-back").mousePressed(() => shiftPage('#page7'))
 
-    select('#btn-save').mousePressed(() => {
+    /*select('#btn-save').mousePressed(() => {
         saveHighScore()
-    })
+    })*/
     
     select('#set-save').mousePressed(function() {
         readSettings()
@@ -157,6 +161,8 @@ function startGame(kind) {
             shiftPage("#page6")
         }, null)
     }
+    var g = info(kind)
+     select('#hud-score').html(0)
 }
 
 function draw() {
@@ -243,6 +249,14 @@ function tuning() {
     return t
 }
 
+
+
+function info(id) {
+    for (var i = 0; i < games.length; i++) {
+        if (games[i].id == id) return games[i]
+    }
+}
+
 function tuningS() {
     var table = {
         let: { teleport: 10.50},
@@ -292,6 +306,28 @@ function beginRound() {
 function finish(t) {
     console.log("finsish", map(t, 20, 0, 0, o))
      shiftPage("#page6")
+     scorePoint(o)
+}
+function showScores(list) {
+    games.map(function(g) {
+        var box = select('#board-' + g.id)
+        if (!box) return
+        box.html('')
+        var rows = list.filter(function(d) { return d.game == g.id })
+        if (!rows.length) {
+            box.html('Ingen endnu')
+            return
+        }
+        rows.map(function(d) {
+            box.child(createDiv(d.points + ' · ' + d.name + ' · ' + (d.difficulty || '')))
+        })
+    })
+}
+
+function scorePoint(o) {
+    score -= o
+    select('#hud-score').html(score)
+    
 }
 
 
@@ -394,6 +430,7 @@ function runDeer(){
             stopTimer()
             stopCountPoints()
             finish(select(".timer").html())
+            scorePoint(o)
         }
     })
 

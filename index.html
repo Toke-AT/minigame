@@ -51,17 +51,31 @@
         </div>
 
         <div class="page" id="page6" title="end game screen">
-            <h1>END SCREEN</h1>
-            <div id="MiniScores">
-                    <h2>Mini-scores!</h2>
-                    <ol id="score-list"></ol>
+             <div class="panel wide">
+                <h1>High score</h1>
+                <div class="boards">
+                    <section>
+                        <h2>Hop</h2>
+                        <div id="board-deer game"></div>
+                    </section>
+                    <section>
+                        <h2>Skyd</h2>
+                        <div id="board-midnight game"></div>
+                    </section>
+                    <section>
+                        <h2>Træk</h2>
+                        <div id="board-dino"></div>
+                    </section>
                 </div>
-                <div id="save-score">
-                    <input type="text" id="player-name" placeholder="Dit navn">
-                    <button id="btn-save">Gem high score</button>
-                </div>
+                  <div class="hud">
+                <button id="stop">Stop</button>
+                <strong id="hud-title"></strong>
+                <span id="hud-score">0</span>
+            </div>
+                <!--<button id="score-back">Tilbage</button>-->
+            </div>
         </div>
-
+        
         <div class="page" id="page7" title="choice screen">
             <div class="left">
                 <button id="settingsBtn">Settings</button>
@@ -70,7 +84,7 @@
                 <button id="gamesBtn">Games</button>
             </div> 
         </div>
-
+        
         <div class="page" id="page8" title="settings">
             <div class="panel">
                 <h1>Indstillinger</h1>
@@ -93,12 +107,21 @@
                 </div>
             </div>
         </div>
-
-
-
-
+        
+        
+        
+        
     </main>
     <script src="./index.js"></script>
 </body>
 
 </html>
+<!--<h1>END SCREEN</h1>
+<div id="MiniScores">
+        <h2>Mini-scores!</h2>
+        <ol id="score-list"></ol>
+    </div>
+    <div id="save-score">
+        <input type="text" id="player-name" placeholder="Dit navn">
+        <button id="btn-save">Gem high score</button>
+    </div>-->
