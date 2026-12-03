@@ -7,7 +7,7 @@ var settings = {
     sound: true,
     difficulty: 'middel',
     color: '#ff6347',
-    coins: 0,
+   //coins: 0,
     owned: ['#ff6347']
 }
 var biler = []
@@ -29,8 +29,8 @@ var e
 var o = 30000
 
 var games = [
-    { id: 'deer game', title: 'deer game', help: 'Pile flytter · mellemrum eller klik hopper' },
-    { id: 'midnight game', title: 'midnight game', help: 'Klik skyder mod musen' },
+    { id: 'deerGame', title: 'deerGame', help: 'Pile flytter · mellemrum eller klik hopper' },
+    { id: 'midnightGame', title: 'midnightGame', help: 'Klik skyder mod musen' },
     { id: 'dino', title: 'dino', help: 'Træk i bolden og slip' }
 ]
 
@@ -65,18 +65,23 @@ function setup(){
      setTimeout(() => {
         shiftPage("#page7")
     }, 1000)
-   /* if(typeof db !== 'undefined'){
+    if(typeof db !== 'undefined'){
         fb = new Firebase('MiniScores')
-        fb.listen( 50, 'points')
-    }*/
+        fb.listen( showScores,50, 'points')
+    }
    
 
     select("#dinoBtn").mousePressed(() => startGame('dino'))
-    select("#deerBtn").mousePressed(() => startGame('deer game'))
-    select("#midnightBtn").mousePressed(() => startGame('midnight game'))
+    select("#deerBtn").mousePressed(() => startGame('deerGame'))
+    select("#midnightBtn").mousePressed(() => startGame('midnightGame'))
     select("#settingsBtn").mousePressed(() => shiftPage('#page8'))
     select("#gamesBtn").mousePressed(() => shiftPage('#page2'))
     select("#set-back").mousePressed(() => shiftPage('#page7'))
+     select("#score-back").mousePressed(function() {
+        
+        goForside()
+       // shiftPage('#page7')
+    } )
 
     /*select('#btn-save').mousePressed(() => {
         saveHighScore()
@@ -90,6 +95,14 @@ function setup(){
 
     
 }
+
+function goForside() {
+    console.log("hej")
+    selectAll('.timer').map(function(el) { el.remove() })
+    paintLook()
+    shiftPage('#page7')
+}
+
 function preload(){
      deer = loadImage("./asset/deer 2.png" )
         car = loadImage("./asset/cars.png")
@@ -131,7 +144,7 @@ function startGame(kind) {
         }, null)*/
     }
 
-    if (kind == 'deer game') {
+    if (kind == 'deerGame') {
         select("#page4").child(canvas)
         shiftPage("#page4")
         player = new Deer(width / 2, height - 40,70, deer,'#ff6347')
@@ -148,7 +161,7 @@ function startGame(kind) {
     }
     //clearInterval(t)
 
-     if (kind == 'midnight game') {
+     if (kind == 'midnightGame') {
         select("#page5").child(canvas)
         shiftPage("#page5")
         player = new PurpleCar(width / 2, height - 40,70, MainCar,'#811181')
@@ -173,7 +186,7 @@ function draw() {
     //console.log("Game:", game);
     //console.log("Player:", player);
 
-    if (game == 'midnight game' && player) {
+    if (game == 'midnightGame' && player) {
         runMidnight();    
         player.show(); 
         player.update()
@@ -196,7 +209,7 @@ function draw() {
     
     }
 
-    if (game == 'deer game' && player) {
+    if (game == 'deerGame' && player) {
         runDeer();    
         player.show(); 
 
@@ -289,8 +302,8 @@ function fillForm() {
 }
 
 function paintLook() {
-    select('#coins-front').html(settings.coins + ' mønter')
-    select('#swatch').style('background', settings.color)
+    //select('#coins-front').html(settings.coins + ' mønter')
+   // select('#swatch').style('background', settings.color)
 }
 
 function beginRound() {
@@ -305,8 +318,22 @@ function beginRound() {
 
 function finish(t) {
     console.log("finsish", map(t, 20, 0, 0, o))
+    score = map(t, 20, 0, 0, o)
      shiftPage("#page6")
      scorePoint(o)
+       var data = {
+        name: settings.name,
+        points: score,
+        game: game,
+        difficulty: settings.difficulty
+    }
+    if (fb && score > 0) fb.save(data)
+    //settings.coins += score
+    saveLocal()
+    paintLook()
+    showToast(score + ' point i ' + info(game).title)
+    shiftPage('#page6')
+
 }
 function showScores(list) {
     games.map(function(g) {
@@ -325,7 +352,9 @@ function showScores(list) {
 }
 
 function scorePoint(o) {
-    score -= o
+
+
+    //score += o
     select('#hud-score').html(score)
     
 }
@@ -334,7 +363,7 @@ function scorePoint(o) {
 // ============================================
 // HIGH SCORE (Firestore)
 // ============================================
-function loadHighScores() {
+/*function loadHighScores() {
     scoresRef.orderBy('seconds', 'asc').limit(10).onSnapshot(snap => {
         select('#score-list').html('')
         snap.forEach(doc => {
@@ -346,9 +375,9 @@ function loadHighScores() {
             select('#score-list').child(li)
         })
     })
-}
+}*/
 
-function saveHighScore() {
+/*function saveHighScore() {
     var name = select('#player-name').value().trim()
     if (name === '') {
         select('#player-name').attribute('placeholder', 'Skriv dit navn først!')
@@ -362,7 +391,7 @@ function saveHighScore() {
          select('#btn-save').attribute('disabled', true)
          select('#btn-save').html('Gemt!')
     })
-}
+}*/
 function resetGames(){
     // Nulstil slutside
     select('#btn-save').removeAttribute('disabled')
@@ -373,7 +402,7 @@ function resetGames(){
 }
 function runMidnight(){
     //moveSpeed 
-    if (currentPage == '#page5' && game == 'midnight game'){
+    if (currentPage == '#page5' && game == 'midnightGame'){
 
         moveSpeed = Math.log10(frameCount) * 14
         console.log('moveSpeed increased', round(moveSpeed))
@@ -430,7 +459,8 @@ function runDeer(){
             stopTimer()
             stopCountPoints()
             finish(select(".timer").html())
-            scorePoint(o)
+            biler.splice(0);
+            
         }
     })
 
@@ -459,6 +489,7 @@ function runDino(){
             stopTimer()
             stopCountPoints()
             finish(select(".timer").html())
+             kaktusser.splice(0);
         }
     })
 }
@@ -476,7 +507,7 @@ function runDino(){
 
 
 //function keyPressed() {
-  //  if (currentPage == '#spil' && game == 'deer game' && key == ' ') 
+  //  if (currentPage == '#spil' && game == 'deerGame' && key == ' ') 
    // if (key == ' ' || keyCode == LEFT_ARROW || keyCode == RIGHT_ARROW || keyCode == UP_ARROW || keyCode == DOWN_ARROW) return false
 
 //}
