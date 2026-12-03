@@ -109,8 +109,8 @@ function preload(){
     
     dinosaur = loadImage("./asset/dino.png",)
     monster = loadImage("./asset/Monster_Ultra_Zero_1.png",)
-    motorist = loadImage("./asset/CarLeft.png")
-    motoristT = loadImage("./asset/CarRight.png")
+    motoristL = loadImage("./asset/CarLeft.png")
+    motoristR = loadImage("./asset/CarRight.png")
     MainCar = loadImage("./asset/MainCar.png")
 
 }
@@ -418,9 +418,9 @@ function runMidnight(){
    
    if (frameCount % spawnRate == 0) {
     spawnRate = round(random(80,180))
-  motorists.push(new Ball(1500, laneYBottom, 80, motorist, '#8b5e3c', -moveSpeed, 0))
+  motorists.push(new Ball(1500, laneYBottom, 80, motoristL, '#8b5e3c', -moveSpeed, 0))
 
-  motorists.push(new Ball(0, laneYTop, 80, motoristT, '#8b5e3c', moveSpeed, 0))
+  motorists.push(new Ball(0, laneYTop, 80, motoristR, '#8b5e3c', moveSpeed, 0))
  
  }
     motorists.map(motorist =>{
