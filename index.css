@@ -82,10 +82,10 @@ body,
 
 #page3{
     background-color: black;
-     background-image: url('./asset/Road.png');
+     background-image: url('./asset/SeamlessBackground.jpg');
     background-position: center;
-    background-size: contain;
-    animation: mist 3.5s infinite linear;
+    background-size: cover;
+    animation: mist 5.5s infinite linear;
 }
     
 
@@ -110,6 +110,7 @@ body,
     background-position: -300vw 0;
   }
 }
+
 
 #page6{
     background-color: darksalmon;

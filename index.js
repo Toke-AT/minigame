@@ -141,13 +141,8 @@ function startGame(kind) {
         select("#page4").child(canvas)
         shiftPage("#page4")
         player = new Deer(width / 2, height - 40,70, deer,'#ff6347')
-       
-        startCountPoints()
         beginRound()
       
-    
-         
-        
     }
    
 
