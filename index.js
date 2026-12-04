@@ -219,7 +219,7 @@ function draw() {
     }
 
     if (game == 'dino' && player) {
-        background(240)        
+       // background(240)        
         runDino();
         player.update()
         player.constrain()

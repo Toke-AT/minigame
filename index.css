@@ -82,12 +82,16 @@ body,
 
 #page3{
     background-color: black;
-    
+     background-image: url('./asset/Road.png');
+    background-position: center;
+    background-size: contain;
+    animation: mist 3.5s infinite linear;
 }
+    
+
 
 #page4{
     background-color: black;
-    
 }
 
 #page5{
