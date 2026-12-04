@@ -18,6 +18,7 @@ var motorists = []
 var deer
 var car
 var moveSpeed = 0
+var midnightSong
 var fb
 var score
 var seconds
@@ -110,7 +111,7 @@ function preload(){
     motoristL = loadImage("./asset/CarLeft.png")
     motoristR = loadImage("./asset/CarRight.png")
     MainCar = loadImage("./asset/MainCar.png")
-    
+    midnightSong = loadSound("./asset/midnight_motorist.mp3")
 
 }
 
@@ -148,17 +149,12 @@ function startGame(kind) {
    
 
      if (kind == 'midnightGame') {
+         midnightSong.play()
         select("#page5").child(canvas)
         shiftPage("#page5")
         player = new PurpleCar(width / 2, height - 40,70, MainCar,'#811181')
         startCountPoints()
-        var t = startTimer(20, 0, 'top-right', () => {
-            stopCountPoints()
-            points = moveSpeed
-            //showToast(moveSpeed)
-            console.log(points)
-            shiftPage("#page6")
-        }, null)
+        beginRound()
     }
     var g = info(kind)
      select('#hud-score').html(0)
@@ -238,8 +234,8 @@ function keyPressed() {
 function tuning() {
     var table = {
         let: { xSpeed: -2,},
-        middel: {  xSpeed: -4,  },
-        svær: {  xSpeed: -7,  }
+        middel: {  xSpeed: -4,},
+        svær: {  xSpeed: -7,}
     }
      t = Object.assign({}, table[settings.difficulty] || table.middel)
     
@@ -347,12 +343,14 @@ function resetGames(){
     shiftPage("#page2")
 }
 function runMidnight(){
+    if(player.hitOnce)return;
     //moveSpeed 
     if (currentPage == '#page5' && game == 'midnightGame'){
 
         moveSpeed = Math.log10(frameCount) * 14
         console.log('moveSpeed increased', round(moveSpeed))
         frameRate(round(moveSpeed))
+        console.log(frameRate())
     }
     //generate motorists
     //map motorists and define what happens on hit
@@ -368,18 +366,18 @@ function runMidnight(){
 
   motorists.push(new Ball(0, laneYTop, 80, motoristR, '#8b5e3c', moveSpeed, 0))
  
- }
+}
     motorists.map(motorist =>{
         motorist.update()
         motorist.show()
     
     
         if(player.hit(motorist)){
-        console.log("player was hit")
-        stopCountPoints
-        points = moveSpeed
-        console.log(points)
-        shiftPage("#page6")
+            console.log("player was hit")
+            stopTimer()
+            stopCountPoints()
+            finish(select(".timer").html())
+            motorists.splice(0);
         }
     })
 }
