@@ -114,8 +114,8 @@ class Ball {
 
 
 class Deer extends Ball{
-  constructor(x, y, r, img, col, ){
-    super(x,y,r, img, col, 0,0, )
+  constructor(x, y, r, img, col,bounds ){
+    super(x,y,r, img, col, 0,0,bounds || [false, false, true, true] )
    // console.log("Billede skal være her", img) 
 
    //this.img = loadImage("./asset/deer.png")
@@ -127,6 +127,27 @@ class Deer extends Ball{
     this.position.y +=dy
     
   }
+   constrain(){
+    var r = this.diam / 2
+    var b = this.bounds
+    if(b[0] && this.position.x < r){
+      this.position.x = r
+      this.velocity.x *= -1
+    }
+    if(b[1] && this.position.x > width - r){
+      this.position.x = width - r
+      this.velocity.x *= -1
+    }
+    if(b[2] && this.position.y < (r + 100)){
+      this.position.y = r + 100
+      this.velocity.y *= -1
+    }
+    if(b[3] && this.position.y > height - r-100){
+      this.position.y = height - r-100
+      this.velocity.y *= -1
+    }
+  }
+  
 }
 
 

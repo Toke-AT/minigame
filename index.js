@@ -7,7 +7,7 @@ var settings = {
     sound: true,
     difficulty: 'middel',
     color: '#ff6347',
-   //coins: 0,
+   
     owned: ['#ff6347']
 }
 var biler = []
@@ -96,7 +96,7 @@ function setup(){
 function goForside() {
     console.log("hej")
     selectAll('.timer').map(function(el) { el.remove() })
-    paintLook()
+   
     shiftPage('#page7')
 }
 
@@ -110,6 +110,7 @@ function preload(){
     motoristL = loadImage("./asset/CarLeft.png")
     motoristR = loadImage("./asset/CarRight.png")
     MainCar = loadImage("./asset/MainCar.png")
+    
 
 }
 
@@ -140,7 +141,7 @@ function startGame(kind) {
     if (kind == 'deerGame') {
         select("#page4").child(canvas)
         shiftPage("#page4")
-        player = new Deer(width / 2, height - 40,70, deer,'#ff6347')
+        player = new Deer(width / 2, height/2,70, deer,'#ff6347',null, null,)
         beginRound()
       
     }
@@ -209,12 +210,13 @@ function draw() {
         if(keyIsDown(DOWN_ARROW)){
              player.Step(0.0, 5)
         }
+        player.constrain()
         
     
     }
 
     if (game == 'dino' && player) {
-       // background(240)        
+              
         runDino();
         player.update()
         player.constrain()
@@ -260,7 +262,6 @@ function tuningS() {
         svær: {  teleport: -7,  }
     }
      s = Object.assign({}, table[settings.difficulty] || table.middel)
-    //var reach = Math.max(180, (windowHeight - 140) * t.part)
     s.teleport = s.teleport * Math.max(1, windowWidth / 1100)
     return s
 }
@@ -281,13 +282,9 @@ function fillForm() {
     select('#set-name').value(settings.name)
     select('#set-sound').elt.checked = settings.sound
     select('#set-diff').value(settings.difficulty)
-    paintLook()
 }
 
-function paintLook() {
-    //select('#coins-front').html(settings.coins + ' mønter')
-   // select('#swatch').style('background', settings.color)
-}
+
 
 function beginRound() {
     //token++
@@ -311,9 +308,7 @@ function finish(t) {
         difficulty: settings.difficulty
     }
     if (fb && score > 0) fb.save(data)
-    //settings.coins += score
     saveLocal()
-    paintLook()
     showToast(score + ' point i ' + info(game).title)
     shiftPage('#page6')
 
@@ -337,7 +332,6 @@ function showScores(list) {
 function scorePoint(o) {
 
 
-    //score += o
     select('#hud-score').html(score)
     
 }
@@ -394,7 +388,7 @@ var spawnRate = 90
 function runDeer(){
     if(player.hitOnce)return;
     //  console.log("runDeer kører");
-    baneY = random(0,windowHeight);
+    baneY = random(100,height-100);
    
    if (frameCount % spawnRate == 0) {
     spawnRate = round(random(80,150))
