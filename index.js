@@ -27,6 +27,7 @@ var t
 var s
 var e
 var o = 30000
+var roadDeer
 
 var games = [
     { id: 'deerGame', title: 'deerGame', help: 'Pile flytter · mellemrum eller klik hopper' },
@@ -34,10 +35,9 @@ var games = [
     { id: 'dino', title: 'dino', help: 'Træk i bolden og slip' }
 ]
 
-// Firestore reference
+
 var scoresRef = db.collection('MiniScores')
-//var seconds = 20
-//when death mecanics get made this must be changed so it is equal to the players time alive.
+
 
 var points = 0
 var pointInterval = null
@@ -53,14 +53,13 @@ function startCountPoints() {
 function stopCountPoints() {
     clearInterval(pointInterval)
 }
-//stops counting points
+
 
 //P5 setup() bliver kaldt EN gang før siden vises 
 //jsbdjabkf
 var canvas
 function setup(){
-    //alert("Setup bliver kørt")
-    // loadHighScores()
+   
     canvas = createCanvas(400, 400)     
      setTimeout(() => {
         shiftPage("#page7")
@@ -80,12 +79,10 @@ function setup(){
      select("#score-back").mousePressed(function() {
         
         goForside()
-       // shiftPage('#page7')
+       
     } )
 
-    /*select('#btn-save').mousePressed(() => {
-        saveHighScore()
-    })*/
+
     
     select('#set-save').mousePressed(function() {
         readSettings()
@@ -105,7 +102,8 @@ function goForside() {
 
 function preload(){
      deer = loadImage("./asset/deer 2.png" )
-        car = loadImage("./asset/cars.png")
+        car = loadImage("./asset/cars2.png")
+       RoadDeer = loadImage("./asset/roaddeer.png")
     
     dinosaur = loadImage("./asset/dino.png",)
     monster = loadImage("./asset/Monster_Ultra_Zero_1.png",)
@@ -117,16 +115,15 @@ function preload(){
 
 
 function startGame(kind) {
-    //readSettings()
+    readSettings()
     if (settings.name == '') {
-        //showToast('Skriv et navn', 1800, 'warning')
-        //shiftPage('#indstillinger')
+        showToast('Skriv et navn', 1800, 'warning')
+        
     }
     var t = tuning()
     var s = tuningS()
     game = kind
     score = 0
-    //gravity = createVector(0, t.g)
     friction = 0.99
     resizeCanvas(windowWidth, windowHeight)
 
@@ -137,11 +134,7 @@ function startGame(kind) {
         select("#page3").child(canvas)
         shiftPage("#page3")
         beginRound()
-        /*var t = startTimer(20, 0, 'top-right', () => {
-            stopCountPoints()
-            player = null
-            shiftPage("#page6")
-        }, null)*/
+        
     }
 
     if (kind == 'deerGame') {
@@ -151,15 +144,12 @@ function startGame(kind) {
        
         startCountPoints()
         beginRound()
-        /*var t = startTimer(20, 0, 'top-right', () => {
-            stopCountPoints()
-            shiftPage("#page6")
-        }, null)*/
+      
     
          
         
     }
-    //clearInterval(t)
+   
 
      if (kind == 'midnightGame') {
         select("#page5").child(canvas)
@@ -179,12 +169,9 @@ function startGame(kind) {
 }
 
 function draw() {
-    //console.log("draw kører");
-  //  if (currentPage != '#spil' || !player) return
-   // background(back[game])
+   
    clear()
-    //console.log("Game:", game);
-    //console.log("Player:", player);
+   
 
     if (game == 'midnightGame' && player) {
         runMidnight();    
@@ -210,6 +197,8 @@ function draw() {
     }
 
     if (game == 'deerGame' && player) {
+        imageMode(CORNER)
+        background( RoadDeer)
         runDeer();    
         player.show(); 
 
@@ -238,8 +227,7 @@ function draw() {
         if(onGround) player.velocity.y=0
         player.show();
     }
-   // if (game == 'skyd') runSkyd()
-   // if (game == 'traek') runTraek()
+   
 }
 
 function keyPressed() {
@@ -257,7 +245,7 @@ function tuning() {
         svær: {  xSpeed: -7,  }
     }
      t = Object.assign({}, table[settings.difficulty] || table.middel)
-    //var reach = Math.max(180, (windowHeight - 140) * t.part)
+    
     t.xSpeed = t.xSpeed * Math.max(1, windowWidth / 1100)
     return t
 }
@@ -360,38 +348,7 @@ function scorePoint(o) {
 }
 
 
-// ============================================
-// HIGH SCORE (Firestore)
-// ============================================
-/*function loadHighScores() {
-    scoresRef.orderBy('seconds', 'asc').limit(10).onSnapshot(snap => {
-        select('#score-list').html('')
-        snap.forEach(doc => {
-            var d = doc.data()
-            var li = createElement('li')
-            li.child(createElement('span', d.name))
-            li.child(createElement('span', d.seconds + ' sek'))
-            li.child(createElement('span', d.points))
-            select('#score-list').child(li)
-        })
-    })
-}*/
 
-/*function saveHighScore() {
-    var name = select('#player-name').value().trim()
-    if (name === '') {
-        select('#player-name').attribute('placeholder', 'Skriv dit navn først!')
-        return
-    }
-    console.log('Du trykkede Gem! Navn:', name, '— Tid:', seconds, 'sek')
-    console.log('TODO: Åbn firebase.js og indsæt jeres Firebase-config. Derefter virker scoresRef.add() og gemmer data i Firestore.')
-
-    // Udkommenter linjen herunder når firebase.js er sat op:
-     scoresRef.add({ name: name, seconds: seconds, points: points, timestamp: firebase.firestore.FieldValue.serverTimestamp()}).then(() => {
-         select('#btn-save').attribute('disabled', true)
-         select('#btn-save').html('Gemt!')
-    })
-}*/
 function resetGames(){
     // Nulstil slutside
     select('#btn-save').removeAttribute('disabled')
@@ -494,22 +451,6 @@ function runDino(){
     })
 }
 
-/*function countHit(player,b){
-    var player = player.hit(b)
-    if(h && !player.wasHit){
-        hits++
-        
-        console.log("player was hit")
-        shiftPage("#page6")
-    }
-    player.wasHit = h
-}*/
 
-
-//function keyPressed() {
-  //  if (currentPage == '#spil' && game == 'deerGame' && key == ' ') 
-   // if (key == ' ' || keyCode == LEFT_ARROW || keyCode == RIGHT_ARROW || keyCode == UP_ARROW || keyCode == DOWN_ARROW) return false
-
-//}
 
 
