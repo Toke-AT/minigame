@@ -82,11 +82,16 @@ body,
 
 #page3{
     background-color: black;
+     background-image: url('./asset/SeamlessBackground.jpg');
+    background-position: center;
+    background-size: cover;
+    animation: mist 5.5s infinite linear;
 }
+    
+
 
 #page4{
     background-color: black;
-    
 }
 
 #page5{
@@ -105,6 +110,7 @@ body,
     background-position: -300vw 0;
   }
 }
+
 
 #page6{
     background-color: darksalmon;
